@@ -1,0 +1,23 @@
+{
+ "tfsim_version": "0.2.0.dev0",
+ "source_revision": "unknown (not a git checkout)",
+ "python": "3.13.11",
+ "numpy": "2.5.5",
+ "scipy": "1.18.1",
+ "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+ "machine": "arm64",
+ "utc_time": "2026-12-12T05:51:05+00:00",
+ "tool": "tfsim.network.write_record",
+ "scenario_file": "MIX_ABC_10km_45ms_2ohm_20000Hz_16bit_scenario.json",
+ "solver": {
+  "dt_s": 2.5000000000025002e-06,
+  "dx_km": 0.5,
+  "n_state": 2457
+ },
+ "dataset": {
+  "fs_hz": 20000.0,
+  "bits": 16,
+  "aa": "causal",
+  "trigger_s": 0.0
+ }
+}
