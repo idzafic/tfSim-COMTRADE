@@ -31,7 +31,7 @@ def job(a):
     xml = os.path.join(ROOT, "xml", f"{cfg}{extra.get('suffix', '')}.xml")
     t0 = time.time()
     try:
-        res = S.simulate(xml, ft, x, rf, t_fault_ms=t_ms, duration_ms=t_ms + 25.0, switch=S.FAULT_SWITCH.get(cfg, "S4"))
+        res = S.simulate(xml, ft, x, rf, t_fault_ms=t_ms, duration_ms=t_ms + 25.0, switch=S.FAULT_SWITCH.get(cfg, "S7"))
     except Exception as e:  # report and go on
         return tag, repr(e)
     for fs in FS:

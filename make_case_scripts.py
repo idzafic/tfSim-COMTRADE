@@ -25,7 +25,7 @@ if __name__ == "__main__":
     xml = os.path.join(out, CONFIG + ".xml")
     S.build_xml(CONFIG, xml)
     res = S.simulate(xml, FAULT, X_KM, RF_OHM, t_fault_ms=T_FAULT_MS, duration_ms=T_FAULT_MS + 25.0,
-                     switch=S.FAULT_SWITCH.get(CONFIG, "S4"))
+                     switch=S.FAULT_SWITCH.get(CONFIG, "S7"))
     for fs in (4000, 10000, 20000):
         S.write_comtrade(res, out, TAG, fs=fs, bits=16, noise_lsb=3.0, seed=zlib.crc32(TAG.encode()) % 1000)
 '''

@@ -88,16 +88,16 @@ EXTRA = {
     "SC-50": ("SG-IBR, 40 percent series compensation at mid line", {**_SG_IBR, "SC": {"position_km": "100"}}),
 }
 # High impedance fault (tree contact): the fault resistance (400 ohm, given as rf) conducts only above 40 kV and
-# goes out below 2 A, so the current is distorted and intermittent. Arcing fault: Kizilcay arc model (switch S5).
+# goes out below 2 A, so the current is distorted and intermittent. Arcing fault: Kizilcay arc model (switch S8).
 _PET = {"type": "petersen", "side": "hv", "detuning_pct": "5", "Q": "20", "share": "0.5"}
 EXTRA.update({
     "HIF": ("SG-IBR, high impedance fault (tree contact): 400 ohm, ignition above 40 kV",
-            {**_SG_IBR, "S4/Hysteresis": {"ignite_kV": "40", "extinguish_A": "2", "reignite_kV": "40", "recovery_kV_per_ms": "0"}}),
-    "ARC": ("SG-IBR, arcing fault (Kizilcay arc model)", {**_SG_IBR, "S5": {"use": "true"}}),
+            {**_SG_IBR, "S7/Hysteresis": {"ignite_kV": "40", "extinguish_A": "2", "reignite_kV": "40", "recovery_kV_per_ms": "0"}}),
+    "ARC": ("SG-IBR, arcing fault (Kizilcay arc model)", {**_SG_IBR, "S8": {"use": "true"}}),
     "PET": ("SG-SG, resonant grounding: Petersen coils at both generator transformers",
             {**_SG_SG, "G1/Transformer/Neutral": _PET, "G2/Transformer/Neutral": _PET}),
 })
-FAULT_SWITCH = {"ARC": "S5"}
+FAULT_SWITCH = {"ARC": "S8"}
 
 # ---- distribution network: 20 kV untransposed overhead line, 20 km, substation (grid equivalent behind a
 # 20/6 kV transformer whose 20 kV star point sets the grounding) at S, grid forming battery storage and load at R.
@@ -126,7 +126,7 @@ def _dist_edits(g, hif=False):
     for off in ("G2", "I1", "L1"):                 # unused elements still need a transformer to the 20 kV bus
         e[f"{off}/Transformer"] = {"kV_hv": "20"}
     if hif:
-        e["S4/Hysteresis"] = DIST_HIF
+        e["S7/Hysteresis"] = DIST_HIF
     return e
 
 
@@ -256,7 +256,7 @@ def tfsim_has_hload_fix() -> bool:
     return "minus the current of the harmonic source at the bus" in inspect.getsource(network)
 
 
-def simulate(xml_path, fault, x_km, rf, t_fault_ms=40.0, duration_ms=80.0, solver="radau5", fix_hload=None, switch="S4"):
+def simulate(xml_path, fault, x_km, rf, t_fault_ms=40.0, duration_ms=80.0, solver="radau5", fix_hload=None, switch="S7"):
     """Run one fault. fix_hload=None applies the harmonic load correction only for a tfSim without the fix."""
     if fix_hload is None:
         fix_hload = not tfsim_has_hload_fix()
